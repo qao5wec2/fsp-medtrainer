@@ -1,0 +1,192 @@
+[
+  {
+    "id": "ortho-001",
+    "term_de": "Fraktur",
+    "meaning_de": "Knochenbruch",
+    "meaning_ar": "كسر العظام",
+    "meaning_en": "Fracture",
+    "example_de": "Die Röntgenaufnahme zeigt eine Fraktur.",
+    "department": "Orthopädie",
+    "important": false,
+    "color": "",
+    "page": null,
+    "section": "Erkrankungen",
+    "parent": "",
+    "source_file": "sample-data",
+    "tags": [
+      "sample",
+      "ai-translated"
+    ]
+  },
+  {
+    "id": "ortho-002",
+    "term_de": "Luxation",
+    "meaning_de": "Ausrenkung",
+    "meaning_ar": "خلع المفصل",
+    "meaning_en": "Dislocation",
+    "example_de": "Der Patient erlitt eine Schulterluxation.",
+    "department": "Orthopädie",
+    "important": false,
+    "color": "",
+    "page": null,
+    "section": "Erkrankungen",
+    "parent": "",
+    "source_file": "sample-data",
+    "tags": [
+      "sample",
+      "ai-translated"
+    ]
+  },
+  {
+    "id": "ortho-003",
+    "term_de": "Distorsion",
+    "meaning_de": "Verstauchung",
+    "meaning_ar": "التواء المفصل",
+    "meaning_en": "Sprain",
+    "example_de": "Nach dem Umknicken bestand eine Distorsion.",
+    "department": "Orthopädie",
+    "important": false,
+    "color": "",
+    "page": null,
+    "section": "Erkrankungen",
+    "parent": "",
+    "source_file": "sample-data",
+    "tags": [
+      "sample",
+      "ai-translated"
+    ]
+  },
+  {
+    "id": "ortho-004",
+    "term_de": "Kontusion",
+    "meaning_de": "Prellung",
+    "meaning_ar": "رضّة",
+    "meaning_en": "Contusion",
+    "example_de": "Die Untersuchung ergab eine Prellung.",
+    "department": "Orthopädie",
+    "important": false,
+    "color": "",
+    "page": null,
+    "section": "Erkrankungen",
+    "parent": "",
+    "source_file": "sample-data",
+    "tags": [
+      "sample",
+      "ai-translated"
+    ]
+  },
+  {
+    "id": "ortho-005",
+    "term_de": "Osteoporose",
+    "meaning_de": "Knochenschwund",
+    "meaning_ar": "هشاشة العظام",
+    "meaning_en": "Osteoporosis",
+    "example_de": "Osteoporose erhöht das Frakturrisiko.",
+    "department": "Orthopädie",
+    "important": false,
+    "color": "",
+    "page": null,
+    "section": "Erkrankungen",
+    "parent": "",
+    "source_file": "sample-data",
+    "tags": [
+      "sample",
+      "ai-translated"
+    ]
+  },
+  {
+    "id": "ortho-006",
+    "term_de": "Osteomalazie",
+    "meaning_de": "Knochenerweichung",
+    "meaning_ar": "لين العظام",
+    "meaning_en": "Osteomalacia",
+    "example_de": "Ein Vitamin-D-Mangel kann zu Osteomalazie führen.",
+    "department": "Orthopädie",
+    "important": false,
+    "color": "",
+    "page": null,
+    "section": "Erkrankungen",
+    "parent": "",
+    "source_file": "sample-data",
+    "tags": [
+      "sample",
+      "ai-translated"
+    ]
+  },
+  {
+    "id": "ortho-007",
+    "term_de": "Arthrose",
+    "meaning_de": "Gelenkverschleiß",
+    "meaning_ar": "الفصال العظمي",
+    "meaning_en": "Osteoarthritis",
+    "example_de": "Die Patientin leidet unter einer Kniearthrose.",
+    "department": "Orthopädie",
+    "important": false,
+    "color": "",
+    "page": null,
+    "section": "Erkrankungen",
+    "parent": "",
+    "source_file": "sample-data",
+    "tags": [
+      "sample",
+      "ai-translated"
+    ]
+  },
+  {
+    "id": "ortho-008",
+    "term_de": "Arthritis",
+    "meaning_de": "Gelenkentzündung",
+    "meaning_ar": "التهاب المفاصل",
+    "meaning_en": "Arthritis",
+    "example_de": "Das Gelenk ist geschwollen und überwärmt.",
+    "department": "Orthopädie",
+    "important": false,
+    "color": "",
+    "page": null,
+    "section": "Erkrankungen",
+    "parent": "",
+    "source_file": "sample-data",
+    "tags": [
+      "sample",
+      "ai-translated"
+    ]
+  },
+  {
+    "id": "ortho-009",
+    "term_de": "Tendo",
+    "meaning_de": "Sehne",
+    "meaning_ar": "وتر",
+    "meaning_en": "Tendon",
+    "example_de": "Die Sehne überträgt die Kraft des Muskels auf den Knochen.",
+    "department": "Orthopädie",
+    "important": false,
+    "color": "",
+    "page": null,
+    "section": "Anatomie",
+    "parent": "",
+    "source_file": "sample-data",
+    "tags": [
+      "sample",
+      "ai-translated"
+    ]
+  },
+  {
+    "id": "ortho-010",
+    "term_de": "Ligamentum",
+    "meaning_de": "Band",
+    "meaning_ar": "رباط",
+    "meaning_en": "Ligament",
+    "example_de": "Das Band stabilisiert das Gelenk.",
+    "department": "Orthopädie",
+    "important": false,
+    "color": "",
+    "page": null,
+    "section": "Anatomie",
+    "parent": "",
+    "source_file": "sample-data",
+    "tags": [
+      "sample",
+      "ai-translated"
+    ]
+  }
+]

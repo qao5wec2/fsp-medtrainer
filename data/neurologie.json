@@ -1,0 +1,192 @@
+[
+  {
+    "id": "neuro-001",
+    "term_de": "Cerebrum",
+    "meaning_de": "Großhirn",
+    "meaning_ar": "المخ",
+    "meaning_en": "Cerebrum",
+    "example_de": "Das Großhirn ist Teil des zentralen Nervensystems.",
+    "department": "Neurologie",
+    "important": true,
+    "color": "red",
+    "page": 10,
+    "section": "Anatomie",
+    "parent": "",
+    "source_file": "sample-data",
+    "tags": [
+      "sample",
+      "ai-translated"
+    ]
+  },
+  {
+    "id": "neuro-002",
+    "term_de": "Cerebellum",
+    "meaning_de": "Kleinhirn",
+    "meaning_ar": "المخيخ",
+    "meaning_en": "Cerebellum",
+    "example_de": "Das Kleinhirn ist an der Bewegungskoordination beteiligt.",
+    "department": "Neurologie",
+    "important": true,
+    "color": "red",
+    "page": 10,
+    "section": "Anatomie",
+    "parent": "",
+    "source_file": "sample-data",
+    "tags": [
+      "sample",
+      "ai-translated"
+    ]
+  },
+  {
+    "id": "neuro-003",
+    "term_de": "Diencephalon",
+    "meaning_de": "Zwischenhirn",
+    "meaning_ar": "الدماغ البيني",
+    "meaning_en": "Diencephalon",
+    "example_de": "Das Zwischenhirn umfasst unter anderem den Thalamus.",
+    "department": "Neurologie",
+    "important": true,
+    "color": "red",
+    "page": 10,
+    "section": "Anatomie",
+    "parent": "",
+    "source_file": "sample-data",
+    "tags": [
+      "sample",
+      "ai-translated"
+    ]
+  },
+  {
+    "id": "neuro-004",
+    "term_de": "Truncus cerebri, Truncus encephali",
+    "meaning_de": "Hirnstamm",
+    "meaning_ar": "جذع الدماغ",
+    "meaning_en": "Brainstem",
+    "example_de": "Der Hirnstamm steuert lebenswichtige Funktionen.",
+    "department": "Neurologie",
+    "important": true,
+    "color": "red",
+    "page": 10,
+    "section": "Anatomie",
+    "parent": "",
+    "source_file": "sample-data",
+    "tags": [
+      "sample",
+      "ai-translated"
+    ]
+  },
+  {
+    "id": "neuro-005",
+    "term_de": "Pons",
+    "meaning_de": "Brücke",
+    "meaning_ar": "الجسر",
+    "meaning_en": "Pons",
+    "example_de": "Die Brücke ist Teil des Hirnstamms.",
+    "department": "Neurologie",
+    "important": true,
+    "color": "red",
+    "page": 10,
+    "section": "Anatomie",
+    "parent": "",
+    "source_file": "sample-data",
+    "tags": [
+      "sample",
+      "ai-translated"
+    ]
+  },
+  {
+    "id": "neuro-006",
+    "term_de": "Enzephalitis",
+    "meaning_de": "Gehirnentzündung",
+    "meaning_ar": "التهاب الدماغ",
+    "meaning_en": "Encephalitis",
+    "example_de": "Bei Verdacht auf Enzephalitis ist eine rasche Abklärung erforderlich.",
+    "department": "Neurologie",
+    "important": true,
+    "color": "red",
+    "page": 10,
+    "section": "Erkrankungen",
+    "parent": "",
+    "source_file": "sample-data",
+    "tags": [
+      "sample",
+      "ai-translated"
+    ]
+  },
+  {
+    "id": "neuro-007",
+    "term_de": "Cephalgie",
+    "meaning_de": "Kopfschmerzen",
+    "meaning_ar": "الصداع",
+    "meaning_en": "Headache",
+    "example_de": "Der Patient klagt über starke Kopfschmerzen.",
+    "department": "Neurologie",
+    "important": true,
+    "color": "red",
+    "page": 10,
+    "section": "Symptome",
+    "parent": "",
+    "source_file": "sample-data",
+    "tags": [
+      "sample",
+      "ai-translated"
+    ]
+  },
+  {
+    "id": "neuro-008",
+    "term_de": "Meningitis",
+    "meaning_de": "Hirnhautentzündung",
+    "meaning_ar": "التهاب السحايا",
+    "meaning_en": "Meningitis",
+    "example_de": "Bei einer Meningitis können Fieber und Nackensteifigkeit auftreten.",
+    "department": "Neurologie",
+    "important": true,
+    "color": "red",
+    "page": 10,
+    "section": "Erkrankungen",
+    "parent": "",
+    "source_file": "sample-data",
+    "tags": [
+      "sample",
+      "ai-translated"
+    ]
+  },
+  {
+    "id": "neuro-009",
+    "term_de": "Neuron",
+    "meaning_de": "Nervenzelle",
+    "meaning_ar": "خلية عصبية",
+    "meaning_en": "Neuron",
+    "example_de": "Eine Nervenzelle leitet elektrische Signale weiter.",
+    "department": "Neurologie",
+    "important": false,
+    "color": "",
+    "page": 10,
+    "section": "Anatomie",
+    "parent": "",
+    "source_file": "sample-data",
+    "tags": [
+      "sample",
+      "ai-translated"
+    ]
+  },
+  {
+    "id": "neuro-010",
+    "term_de": "Innervation",
+    "meaning_de": "Nervenversorgung",
+    "meaning_ar": "التعصيب",
+    "meaning_en": "Innervation",
+    "example_de": "Die Innervation des Muskels erfolgt über einen peripheren Nerv.",
+    "department": "Neurologie",
+    "important": false,
+    "color": "",
+    "page": 11,
+    "section": "Anatomie",
+    "parent": "",
+    "source_file": "sample-data",
+    "tags": [
+      "sample",
+      "ai-translated"
+    ]
+  }
+]
