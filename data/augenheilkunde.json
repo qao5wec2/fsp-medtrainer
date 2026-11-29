@@ -1,192 +1,205 @@
-[
+{
+ "department": "Augenheilkunde",
+ "terms": [
   {
-    "id": "auge-001",
-    "term_de": "Cornea",
-    "meaning_de": "Hornhaut",
-    "meaning_ar": "القرنية",
-    "meaning_en": "Cornea",
-    "example_de": "Die Hornhaut ist transparent.",
-    "department": "Augenheilkunde",
-    "important": false,
-    "color": "",
-    "page": null,
-    "section": "Anatomie",
-    "parent": "",
-    "source_file": "sample-data",
-    "tags": [
-      "sample",
-      "ai-translated"
-    ]
+   "id": "demo-auge-001",
+   "term": "Cornea",
+   "de": "Hornhaut",
+   "ar": "القرنية",
+   "en": "Cornea",
+   "ex": "Die Hornhaut ist transparent.",
+   "dep": "Augenheilkunde",
+   "sub": "Anatomie",
+   "page": null,
+   "order": 1,
+   "star": false,
+   "red": false,
+   "yellow": false,
+   "vip": false,
+   "tags": [
+    "demo",
+    "ki-übersetzt"
+   ]
   },
   {
-    "id": "auge-002",
-    "term_de": "Retina",
-    "meaning_de": "Netzhaut",
-    "meaning_ar": "الشبكية",
-    "meaning_en": "Retina",
-    "example_de": "Die Netzhaut nimmt Lichtreize auf.",
-    "department": "Augenheilkunde",
-    "important": false,
-    "color": "",
-    "page": null,
-    "section": "Anatomie",
-    "parent": "",
-    "source_file": "sample-data",
-    "tags": [
-      "sample",
-      "ai-translated"
-    ]
+   "id": "demo-auge-002",
+   "term": "Retina",
+   "de": "Netzhaut",
+   "ar": "الشبكية",
+   "en": "Retina",
+   "ex": "Die Netzhaut nimmt Lichtreize auf.",
+   "dep": "Augenheilkunde",
+   "sub": "Anatomie",
+   "page": null,
+   "order": 2,
+   "star": false,
+   "red": false,
+   "yellow": false,
+   "vip": false,
+   "tags": [
+    "demo",
+    "ki-übersetzt"
+   ]
   },
   {
-    "id": "auge-003",
-    "term_de": "Iris",
-    "meaning_de": "Regenbogenhaut",
-    "meaning_ar": "القزحية",
-    "meaning_en": "Iris",
-    "example_de": "Die Regenbogenhaut reguliert die Pupillenweite.",
-    "department": "Augenheilkunde",
-    "important": false,
-    "color": "",
-    "page": null,
-    "section": "Anatomie",
-    "parent": "",
-    "source_file": "sample-data",
-    "tags": [
-      "sample",
-      "ai-translated"
-    ]
+   "id": "demo-auge-003",
+   "term": "Iris",
+   "de": "Regenbogenhaut",
+   "ar": "القزحية",
+   "en": "Iris",
+   "ex": "Die Regenbogenhaut reguliert die Pupillenweite.",
+   "dep": "Augenheilkunde",
+   "sub": "Anatomie",
+   "page": null,
+   "order": 3,
+   "star": false,
+   "red": false,
+   "yellow": false,
+   "vip": false,
+   "tags": [
+    "demo",
+    "ki-übersetzt"
+   ]
   },
   {
-    "id": "auge-004",
-    "term_de": "Konjunktiva",
-    "meaning_de": "Bindehaut",
-    "meaning_ar": "الملتحمة",
-    "meaning_en": "Conjunctiva",
-    "example_de": "Die Bindehaut ist gerötet.",
-    "department": "Augenheilkunde",
-    "important": false,
-    "color": "",
-    "page": null,
-    "section": "Anatomie",
-    "parent": "",
-    "source_file": "sample-data",
-    "tags": [
-      "sample",
-      "ai-translated"
-    ]
+   "id": "demo-auge-004",
+   "term": "Konjunktiva",
+   "de": "Bindehaut",
+   "ar": "الملتحمة",
+   "en": "Conjunctiva",
+   "ex": "Die Bindehaut ist gerötet.",
+   "dep": "Augenheilkunde",
+   "sub": "Anatomie",
+   "page": null,
+   "order": 4,
+   "star": false,
+   "red": false,
+   "yellow": false,
+   "vip": false,
+   "tags": [
+    "demo",
+    "ki-übersetzt"
+   ]
   },
   {
-    "id": "auge-005",
-    "term_de": "Katarakt",
-    "meaning_de": "Grauer Star / Linsentrübung",
-    "meaning_ar": "الساد",
-    "meaning_en": "Cataract",
-    "example_de": "Bei einer Katarakt ist die Augenlinse getrübt.",
-    "department": "Augenheilkunde",
-    "important": false,
-    "color": "",
-    "page": null,
-    "section": "Erkrankungen",
-    "parent": "",
-    "source_file": "sample-data",
-    "tags": [
-      "sample",
-      "ai-translated"
-    ]
+   "id": "demo-auge-005",
+   "term": "Katarakt",
+   "de": "Grauer Star / Linsentrübung",
+   "ar": "الساد",
+   "en": "Cataract",
+   "ex": "Bei einer Katarakt ist die Augenlinse getrübt.",
+   "dep": "Augenheilkunde",
+   "sub": "Erkrankungen",
+   "page": null,
+   "order": 5,
+   "star": false,
+   "red": false,
+   "yellow": false,
+   "vip": false,
+   "tags": [
+    "demo",
+    "ki-übersetzt"
+   ]
   },
   {
-    "id": "auge-006",
-    "term_de": "Glaukom",
-    "meaning_de": "Grüner Star",
-    "meaning_ar": "الزرق",
-    "meaning_en": "Glaucoma",
-    "example_de": "Ein Glaukom kann den Sehnerv schädigen.",
-    "department": "Augenheilkunde",
-    "important": false,
-    "color": "",
-    "page": null,
-    "section": "Erkrankungen",
-    "parent": "",
-    "source_file": "sample-data",
-    "tags": [
-      "sample",
-      "ai-translated"
-    ]
+   "id": "demo-auge-006",
+   "term": "Glaukom",
+   "de": "Grüner Star",
+   "ar": "الزرق",
+   "en": "Glaucoma",
+   "ex": "Ein Glaukom kann den Sehnerv schädigen.",
+   "dep": "Augenheilkunde",
+   "sub": "Erkrankungen",
+   "page": null,
+   "order": 6,
+   "star": false,
+   "red": false,
+   "yellow": false,
+   "vip": false,
+   "tags": [
+    "demo",
+    "ki-übersetzt"
+   ]
   },
   {
-    "id": "auge-007",
-    "term_de": "Myopie",
-    "meaning_de": "Kurzsichtigkeit",
-    "meaning_ar": "قصر النظر",
-    "meaning_en": "Myopia",
-    "example_de": "Bei Kurzsichtigkeit sieht man entfernte Objekte unscharf.",
-    "department": "Augenheilkunde",
-    "important": false,
-    "color": "",
-    "page": null,
-    "section": "Erkrankungen",
-    "parent": "",
-    "source_file": "sample-data",
-    "tags": [
-      "sample",
-      "ai-translated"
-    ]
+   "id": "demo-auge-007",
+   "term": "Myopie",
+   "de": "Kurzsichtigkeit",
+   "ar": "قصر النظر",
+   "en": "Myopia",
+   "ex": "Bei Kurzsichtigkeit sieht man entfernte Objekte unscharf.",
+   "dep": "Augenheilkunde",
+   "sub": "Erkrankungen",
+   "page": null,
+   "order": 7,
+   "star": false,
+   "red": false,
+   "yellow": false,
+   "vip": false,
+   "tags": [
+    "demo",
+    "ki-übersetzt"
+   ]
   },
   {
-    "id": "auge-008",
-    "term_de": "Hyperopie",
-    "meaning_de": "Weitsichtigkeit",
-    "meaning_ar": "طول النظر",
-    "meaning_en": "Hyperopia",
-    "example_de": "Die Weitsichtigkeit kann mit einer Brille korrigiert werden.",
-    "department": "Augenheilkunde",
-    "important": false,
-    "color": "",
-    "page": null,
-    "section": "Erkrankungen",
-    "parent": "",
-    "source_file": "sample-data",
-    "tags": [
-      "sample",
-      "ai-translated"
-    ]
+   "id": "demo-auge-008",
+   "term": "Hyperopie",
+   "de": "Weitsichtigkeit",
+   "ar": "طول النظر",
+   "en": "Hyperopia",
+   "ex": "Die Weitsichtigkeit kann mit einer Brille korrigiert werden.",
+   "dep": "Augenheilkunde",
+   "sub": "Erkrankungen",
+   "page": null,
+   "order": 8,
+   "star": false,
+   "red": false,
+   "yellow": false,
+   "vip": false,
+   "tags": [
+    "demo",
+    "ki-übersetzt"
+   ]
   },
   {
-    "id": "auge-009",
-    "term_de": "Diplopie",
-    "meaning_de": "Doppeltsehen",
-    "meaning_ar": "ازدواج الرؤية",
-    "meaning_en": "Double vision",
-    "example_de": "Die Patientin berichtet über plötzliches Doppeltsehen.",
-    "department": "Augenheilkunde",
-    "important": false,
-    "color": "",
-    "page": null,
-    "section": "Symptome",
-    "parent": "",
-    "source_file": "sample-data",
-    "tags": [
-      "sample",
-      "ai-translated"
-    ]
+   "id": "demo-auge-009",
+   "term": "Diplopie",
+   "de": "Doppeltsehen",
+   "ar": "ازدواج الرؤية",
+   "en": "Double vision",
+   "ex": "Die Patientin berichtet über plötzliches Doppeltsehen.",
+   "dep": "Augenheilkunde",
+   "sub": "Symptome",
+   "page": null,
+   "order": 9,
+   "star": false,
+   "red": false,
+   "yellow": false,
+   "vip": false,
+   "tags": [
+    "demo",
+    "ki-übersetzt"
+   ]
   },
   {
-    "id": "auge-010",
-    "term_de": "Konjunktivitis",
-    "meaning_de": "Bindehautentzündung",
-    "meaning_ar": "التهاب الملتحمة",
-    "meaning_en": "Conjunctivitis",
-    "example_de": "Bei einer Bindehautentzündung kann das Auge gerötet sein.",
-    "department": "Augenheilkunde",
-    "important": false,
-    "color": "",
-    "page": null,
-    "section": "Erkrankungen",
-    "parent": "",
-    "source_file": "sample-data",
-    "tags": [
-      "sample",
-      "ai-translated"
-    ]
+   "id": "demo-auge-010",
+   "term": "Konjunktivitis",
+   "de": "Bindehautentzündung",
+   "ar": "التهاب الملتحمة",
+   "en": "Conjunctivitis",
+   "ex": "Bei einer Bindehautentzündung kann das Auge gerötet sein.",
+   "dep": "Augenheilkunde",
+   "sub": "Erkrankungen",
+   "page": null,
+   "order": 10,
+   "star": false,
+   "red": false,
+   "yellow": false,
+   "vip": false,
+   "tags": [
+    "demo",
+    "ki-übersetzt"
+   ]
   }
-]
+ ]
+}

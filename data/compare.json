@@ -1,0 +1,320 @@
+[
+ {
+  "title": "Parese vs. Plegie",
+  "rule": "Parese = unvollständige Lähmung (Restkraft vorhanden). Plegie = vollständige Lähmung (keine Muskelaktivität).",
+  "items": [
+   {
+    "t": "Parese",
+    "d": "Unvollständige Lähmung, die Kraft ist vermindert, aber nicht aufgehoben.",
+    "ar": "شلل جزئي (ضعف)",
+    "m": "Parese = Parte (ein Teil bleibt)"
+   },
+   {
+    "t": "Plegie",
+    "d": "Vollständige Lähmung, keine willkürliche Muskelkraft mehr.",
+    "ar": "شلل كامل",
+    "m": "Plegie = Totalausfall"
+   }
+  ]
+ },
+ {
+  "title": "Halluzination vs. Illusion",
+  "rule": "Halluzination = Wahrnehmung ohne Reiz von außen. Illusion = reale Reize werden verkannt.",
+  "items": [
+   {
+    "t": "Halluzination",
+    "d": "Wahrnehmung ohne realen äußeren Reiz, z. B. Stimmen hören, obwohl niemand spricht.",
+    "ar": "هلوسة",
+    "m": "Halluzination = Reiz fehlt"
+   },
+   {
+    "t": "Illusion",
+    "d": "Verkennung eines real vorhandenen Reizes, z. B. einen Schatten für eine Person halten.",
+    "ar": "وهم (سوء إدراك لمنبّه حقيقي)",
+    "m": "Illusion = Reiz ist da, wird falsch gedeutet"
+   }
+  ]
+ },
+ {
+  "title": "Dysarthrie vs. Dysphasie",
+  "rule": "Dysarthrie = Störung der Artikulation (Sprechmotorik). Dysphasie = Störung der Sprache selbst (Sprachzentrum).",
+  "items": [
+   {
+    "t": "Dysarthrie",
+    "d": "Gestörte Aussprache durch Schädigung der Sprechmuskulatur oder ihrer Nerven, Sprachverständnis und Wortfindung sind intakt.",
+    "ar": "عسر النطق (اضطراب في تلفّظ الحروف)",
+    "m": "Dysarthrie = Artikulation"
+   },
+   {
+    "t": "Dysphasie",
+    "d": "Teilweise Sprachstörung durch Hirnschädigung (Aphasie = vollständig), Wortfindung oder Verständnis sind gestört.",
+    "ar": "عسر الكلام (اضطراب لغوي دماغي المنشأ)",
+    "m": "Dysphasie = Sprache im Gehirn"
+   }
+  ]
+ },
+ {
+  "title": "Somnolenz vs. Sopor vs. Koma",
+  "rule": "Drei Stufen der Bewusstseinsminderung, von leicht bis schwer.",
+  "items": [
+   {
+    "t": "Somnolenz",
+    "d": "Schläfrig, aber leicht erweckbar und orientiert ansprechbar.",
+    "ar": "نعاس شديد (يمكن إيقاظه بسهولة)",
+    "m": "1. Stufe: schläfrig"
+   },
+   {
+    "t": "Sopor",
+    "d": "Tiefer Schlaf, nur durch starke Reize (z. B. Schmerzreiz) kurz erweckbar.",
+    "ar": "غَيبوبة جزئية (يستجيب لمنبّه قوي فقط)",
+    "m": "2. Stufe: nur starke Reize"
+   },
+   {
+    "t": "Koma",
+    "d": "Nicht erweckbar, keine gezielte Reaktion auf Schmerzreize.",
+    "ar": "غيبوبة",
+    "m": "3. Stufe: keine Reaktion"
+   }
+  ]
+ },
+ {
+  "title": "Bradykardie vs. Tachykardie",
+  "rule": "Herzfrequenz zu niedrig oder zu hoch (Erwachsene in Ruhe: Norm 60 bis 100 pro Minute).",
+  "items": [
+   {
+    "t": "Bradykardie",
+    "d": "Herzfrequenz unter 60 pro Minute.",
+    "ar": "بطء القلب",
+    "m": "Brady = langsam"
+   },
+   {
+    "t": "Tachykardie",
+    "d": "Herzfrequenz über 100 pro Minute.",
+    "ar": "تسرّع القلب",
+    "m": "Tachy = schnell"
+   }
+  ]
+ },
+ {
+  "title": "Hypertonie vs. Hypotonie",
+  "rule": "Blutdruck dauerhaft zu hoch oder zu niedrig.",
+  "items": [
+   {
+    "t": "Hypertonie",
+    "d": "Dauerhaft erhöhter Blutdruck, in der Praxis ab 140/90 mmHg.",
+    "ar": "ارتفاع ضغط الدم",
+    "m": "Hyper = über"
+   },
+   {
+    "t": "Hypotonie",
+    "d": "Zu niedriger Blutdruck, systolisch meist unter 100 mmHg.",
+    "ar": "انخفاض ضغط الدم",
+    "m": "Hypo = unter"
+   }
+  ]
+ },
+ {
+  "title": "Hyperglykämie vs. Hypoglykämie",
+  "rule": "Zu viel oder zu wenig Zucker im Blut.",
+  "items": [
+   {
+    "t": "Hyperglykämie",
+    "d": "Erhöhter Blutzucker, typisch bei Diabetes mellitus (Durst, Polyurie).",
+    "ar": "ارتفاع سكر الدم",
+    "m": "Hyper = zu viel"
+   },
+   {
+    "t": "Hypoglykämie",
+    "d": "Zu niedriger Blutzucker, Symptome: Schwitzen, Zittern, Heißhunger, Bewusstseinsstörung.",
+    "ar": "انخفاض سكر الدم",
+    "m": "Hypo = zu wenig"
+   }
+  ]
+ },
+ {
+  "title": "Thrombose vs. Embolie",
+  "rule": "Thrombose = Blutgerinnsel entsteht vor Ort im Gefäß. Embolie = Material wird verschleppt und verschließt ein Gefäß an anderer Stelle.",
+  "items": [
+   {
+    "t": "Thrombose",
+    "d": "Bildung eines Blutgerinnsels (Thrombus) in einem Gefäß, häufig in den tiefen Beinvenen.",
+    "ar": "تجلّط الدم (خثار)",
+    "m": "Thrombose = vor Ort"
+   },
+   {
+    "t": "Embolie",
+    "d": "Verschluss eines Gefäßes durch verschlepptes Material, z. B. Lungenembolie durch ein Gerinnsel aus dem Bein.",
+    "ar": "انسداد وعائي بجسم منتقل (صمّة)",
+    "m": "Embolie = wandert"
+   }
+  ]
+ },
+ {
+  "title": "Dyspnoe vs. Apnoe vs. Tachypnoe",
+  "rule": "Störungen der Atmung.",
+  "items": [
+   {
+    "t": "Dyspnoe",
+    "d": "Subjektive Atemnot.",
+    "ar": "ضيق التنفس",
+    "m": "Dys = gestört"
+   },
+   {
+    "t": "Apnoe",
+    "d": "Atemstillstand.",
+    "ar": "انقطاع التنفس",
+    "m": "A = ohne"
+   },
+   {
+    "t": "Tachypnoe",
+    "d": "Beschleunigte Atmung, beim Erwachsenen über 20 Atemzüge pro Minute.",
+    "ar": "تسرّع التنفس",
+    "m": "Tachy = schnell"
+   }
+  ]
+ },
+ {
+  "title": "Polyurie vs. Oligurie vs. Anurie vs. Dysurie",
+  "rule": "Veränderungen der Harnausscheidung.",
+  "items": [
+   {
+    "t": "Polyurie",
+    "d": "Vermehrte Urinausscheidung, über 3 Liter pro Tag.",
+    "ar": "كثرة التبوّل (إدرار بولي غزير)",
+    "m": "Poly = viel"
+   },
+   {
+    "t": "Oligurie",
+    "d": "Verminderte Urinausscheidung, unter 500 ml pro Tag.",
+    "ar": "قلّة البول",
+    "m": "Oligo = wenig"
+   },
+   {
+    "t": "Anurie",
+    "d": "Fehlende Urinausscheidung, unter 100 ml pro Tag.",
+    "ar": "انعدام البول",
+    "m": "An = ohne"
+   },
+   {
+    "t": "Dysurie",
+    "d": "Schmerzhaftes oder erschwertes Wasserlassen.",
+    "ar": "عُسر التبوّل",
+    "m": "Dys = gestört"
+   }
+  ]
+ },
+ {
+  "title": "Myopie vs. Hyperopie vs. Presbyopie",
+  "rule": "Sehfehler.",
+  "items": [
+   {
+    "t": "Myopie",
+    "d": "Kurzsichtigkeit: Nahes wird scharf gesehen, Fernes unscharf.",
+    "ar": "قصر النظر",
+    "m": "Myop = kurz"
+   },
+   {
+    "t": "Hyperopie",
+    "d": "Weitsichtigkeit: Ferne gut, Nähe schlecht, Augapfel zu kurz.",
+    "ar": "طول النظر",
+    "m": "Hyper = weit"
+   },
+   {
+    "t": "Presbyopie",
+    "d": "Alterssichtigkeit: Nachlassen der Akkommodation ab etwa 45 Jahren.",
+    "ar": "الشيخوخة البصرية (طول النظر الشيخي)",
+    "m": "Presby = alt"
+   }
+  ]
+ },
+ {
+  "title": "Cholezystitis vs. Cholelithiasis vs. Cholestase",
+  "rule": "Erkrankungen von Gallenblase und Gallenwegen.",
+  "items": [
+   {
+    "t": "Cholezystitis",
+    "d": "Entzündung der Gallenblase.",
+    "ar": "التهاب المرارة",
+    "m": "-itis = Entzündung"
+   },
+   {
+    "t": "Cholelithiasis",
+    "d": "Gallensteinleiden.",
+    "ar": "حصى المرارة",
+    "m": "-lithiasis = Steinleiden"
+   },
+   {
+    "t": "Cholestase",
+    "d": "Gallestau, Abflussstörung der Galle mit Ikterus und Juckreiz.",
+    "ar": "ركود صفراوي",
+    "m": "-stase = Stau"
+   }
+  ]
+ },
+ {
+  "title": "Ischämie vs. Infarkt",
+  "rule": "Ischämie = Minderdurchblutung (noch reversibel). Infarkt = Gewebeuntergang (Nekrose).",
+  "items": [
+   {
+    "t": "Ischämie",
+    "d": "Mangeldurchblutung eines Gewebes mit Sauerstoffmangel, zunächst reversibel.",
+    "ar": "نقص التروية (إقفار)",
+    "m": "Ischämie = zu wenig Blut"
+   },
+   {
+    "t": "Infarkt",
+    "d": "Absterben von Gewebe (Nekrose) nach anhaltendem Gefäßverschluss, z. B. Herzinfarkt.",
+    "ar": "احتشاء (موت نسيج)",
+    "m": "Infarkt = Gewebe tot"
+   }
+  ]
+ },
+ {
+  "title": "Anamnese vs. Eigenanamnese vs. Fremdanamnese vs. Familienanamnese",
+  "rule": "Formen der Krankengeschichte.",
+  "items": [
+   {
+    "t": "Anamnese",
+    "d": "Erhebung der Krankengeschichte im ärztlichen Gespräch.",
+    "ar": "أخذ التاريخ المرضي",
+    "m": "Gespräch über die Vorgeschichte"
+   },
+   {
+    "t": "Eigenanamnese",
+    "d": "Frühere Erkrankungen, Operationen und Medikamente der Patientin oder des Patienten selbst.",
+    "ar": "التاريخ المرضي الشخصي",
+    "m": "Eigen = der Patient selbst"
+   },
+   {
+    "t": "Fremdanamnese",
+    "d": "Angaben von Angehörigen oder anderen Personen, wenn der Patient nicht selbst berichten kann.",
+    "ar": "التاريخ المرضي من الغير",
+    "m": "Fremd = andere Personen"
+   },
+   {
+    "t": "Familienanamnese",
+    "d": "Erkrankungen in der Familie, z. B. Herzinfarkt oder Krebs bei Verwandten.",
+    "ar": "التاريخ المرضي العائلي",
+    "m": "Familie = Verwandte"
+   }
+  ]
+ },
+ {
+  "title": "Inzidenz vs. Prävalenz",
+  "rule": "Inzidenz = neue Fälle in einem Zeitraum. Prävalenz = alle Kranken zu einem Zeitpunkt.",
+  "items": [
+   {
+    "t": "Inzidenz",
+    "d": "Anzahl der Neuerkrankungen in einer Bevölkerung innerhalb eines bestimmten Zeitraums.",
+    "ar": "معدل الإصابات الجديدة",
+    "m": "Inzidenz = Neuzugänge"
+   },
+   {
+    "t": "Prävalenz",
+    "d": "Anteil aller Erkrankten in einer Bevölkerung zu einem bestimmten Zeitpunkt.",
+    "ar": "معدل الانتشار (كل المصابين)",
+    "m": "Prävalenz = Bestand"
+   }
+  ]
+ }
+]
