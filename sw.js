@@ -1,8 +1,8 @@
 /* FSP MedTrainer service worker: offline-first app shell, network-refresh for data. */
-var CACHE = 'fsp-medtrainer-v2-0-0';
+var CACHE = 'fsp-medtrainer-v3-0-0';
 var SHELL = ['./', 'index.html', 'css/style.css', 'js/logic.js', 'js/app.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png',
-  'data/db.json', 'data/compare.json'];
+  'data/db.json'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return c.addAll(SHELL);

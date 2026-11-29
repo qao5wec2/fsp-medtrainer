@@ -11,8 +11,7 @@
   var ICON = {}; DEPS.forEach(function (d) { ICON[d[0]] = d[1]; });
   var DIRS = {
     'term-de': ['Fachbegriff → Deutsch', 'term', 'de'],
-    'de-term': ['Deutsch → Fachbegriff', 'de', 'term'],
-    'en-term': ['Englisch → Fachbegriff', 'en', 'term']
+    'de-term': ['Deutsch → Fachbegriff', 'de', 'term']
   };
   var MODES = [['all', 'Alle'], ['red', 'Rot markiert'], ['pdfstar', 'PDF-Stern *'], ['star', 'Meine Sterne'], ['vip', 'VIP (rot + Stern)'],
     ['unknown', 'Unbekannt'], ['wrong', 'Früher falsch'], ['due', 'Heute fällig']];
@@ -35,14 +34,14 @@
       filter: { deps: [], mode: 'all', from: 0, to: 0 }, best: {}, exams: [], v: 1 };
   }
   function indexDB(terms) {
-    DB = terms; BYID = {}; terms.forEach(function (t, i) { delete t.ar; t.order = t.order || i + 1; BYID[t.id] = t; });
+    DB = terms; BYID = {}; terms.forEach(function (t, i) { delete t.ar; delete t.en; delete t.ex; delete t.corr; delete t.tags; t.order = t.order || i + 1; BYID[t.id] = t; });
   }
   function boot() {
     P = Object.assign(defaults(), load('fsp.progress', {}));
     P.filter = Object.assign(defaults().filter, P.filter || {});
     applyTheme();
     var imp = load('fsp.db', null);
-    var p = [fetch('data/compare.json').then(function (r) { return r.json(); }).then(function (j) { CMP = j; }).catch(function () { })];
+    var p = [];
     if (imp && imp.terms && imp.terms.length) {
       indexDB(imp.terms); dbInfo = { source: 'import', count: imp.terms.length, name: imp.name || 'Importierte Datenbank', date: imp.date || '' };
     } else {
@@ -145,7 +144,7 @@
     h += '<h3>Lernmodus</h3><div class="grid modes">' + [
       ['flash', '🗂️', 'Karteikarten', 'Aufdecken, wischen, Stern, Audio'], ['mcq', '✅', 'MCQ-Prüfung', '4 Antworten, 10–100 Fragen'],
       ['type', '⌨️', 'Tippen', 'Begriff schreiben'], ['match', '🧩', 'Zuordnen', 'Zeit + Bestzeit'],
-      ['listen', '🎧', 'Hören', 'Aussprache, Tempo, Autoplay'], ['compare', '⚖️', 'Vergleich', 'Ähnliche Begriffe']
+      ['listen', '🎧', 'Hören', 'Aussprache, Tempo, Autoplay']
     ].map(function (m) {
       return '<button class="mode" data-act="mode" data-v="' + m[0] + '"' + (m[0] === 'compare' ? '' : dis) + '><span class="ic">' + m[1] + '</span><b>' + m[2] + '</b><small>' + m[3] + '</small></button>';
     }).join('') + '</div>';
@@ -188,9 +187,6 @@
       function show(f, v) { return f === 'ar' ? rtl(v) : esc(f === 'term' ? ct(t) : v); }
       var c = card(t.id), extras = '';
       if (s.flip) {
-        if (t.en && d[1] !== 'en' && d[2] !== 'en') extras += '<div class="ex">🇬🇧 ' + esc(t.en) + '</div>';
-        if (t.ex) extras += '<div class="ex it">' + esc(t.ex) + '</div>';
-        if (t.corr) extras += '<div class="ex corr">Hinweis: ' + esc(t.corr) + '</div>';
       }
       return '<div class="fprog">' + (s.i + 1) + ' / ' + s.q.length + bar(pct(s.i, s.q.length)) + '</div>' +
         '<div class="fc' + (s.flip ? ' flip' : '') + '" id="fc"><div class="fcin"><div class="badges">' + badges(t) + '</div>' +
@@ -251,8 +247,6 @@
           h += '<p>Richtig: <b>' + esc(q.opts.filter(function (o) { return o.t.id === t.id; })[0].text) + '</b></p><p class="sub">Deine Antwort „' + esc(q.opts[q.pick].text) + '“ gehört zu: <b>' + esc(d[2] === 'term' ? (w.de || '') : ct(w)) + '</b>.</p>';
           q.opts.forEach(function (o, i) { if (i !== q.pick && o.t.id !== t.id) h += '<p class="sub">„' + esc(o.text) + '“ → ' + esc(d[2] === 'term' ? (o.t.de || '') : ct(o.t)) + '</p>'; });
         }
-        if (t.ex) h += '<p class="it">' + esc(t.ex) + '</p>';
-        if (t.corr) h += '<p class="corr">Hinweis: ' + esc(t.corr) + '</p>';
         h += '<button class="primary wide" data-act="mnext">' + (s.i + 1 >= s.q.length ? 'Ergebnis' : 'Weiter') + '</button></div>';
       }
       return h;
@@ -285,7 +279,7 @@
   function typeSetup(terms) {
     var s = { title: 'Tippen', terms: terms, dir: 'de', started: false, res: null };
     s.html = function () {
-      if (!s.started) return '<div class="card"><b>Gezeigt wird</b><div class="chips">' + [['de', 'Deutsche Definition'], ['en', 'Englisch']].map(function (k) { return '<button class="chip' + (s.dir === k[0] ? ' on' : '') + '" data-act="tdir" data-v="' + k[0] + '">' + k[1] + '</button>'; }).join('') +
+      if (!s.started) return '<div class="card"><b>Gezeigt wird</b><div class="chips">' + [['de', 'Deutsche Definition']].map(function (k) { return '<button class="chip' + (s.dir === k[0] ? ' on' : '') + '" data-act="tdir" data-v="' + k[0] + '">' + k[1] + '</button>'; }).join('') +
         '</div><p class="sub">Du tippst den Fachbegriff. Synonyme werden akzeptiert, ae/oe/ue zählen als Umlaute. Tippfehler werden angezeigt und zählen als falsch.</p><button class="primary wide" data-act="tstart">Starten</button></div>';
       if (s.i >= s.q.length) return '<div class="card center"><h2>Fertig 🎉</h2><p>Richtig: <b>' + s.ok + '</b> von ' + s.q.length + '</p><button class="primary wide" data-act="tstart">Nochmal</button><button class="wide" data-act="exit">Beenden</button></div>';
       var t = s.q[s.i];
@@ -404,13 +398,13 @@
 
   /* Search */
   function vSearch() {
-    var h = '<h2>Suche</h2><input id="q" class="ti" type="search" placeholder="Fachbegriff, Deutsch, Englisch" value="' + esc(vSearch.q || '') + '" autocomplete="off"><div id="res">' + searchRes(vSearch.q || '') + '</div>';
+    var h = '<h2>Suche</h2><input id="q" class="ti" type="search" placeholder="Fachbegriff oder Deutsch" value="' + esc(vSearch.q || '') + '" autocomplete="off"><div id="res">' + searchRes(vSearch.q || '') + '</div>';
     return h;
   }
   function searchRes(q) {
     q = q.trim(); if (q.length < 2) return '<p class="sub">Mindestens 2 Zeichen. ' + DB.length + ' Einträge durchsuchbar.</p>';
     var f = L.fold(q), ql = q.toLowerCase();
-    var r = DB.filter(function (t) { return L.fold(t.term + ' ' + (t.de || '')).indexOf(f) >= 0 || (t.en || '').toLowerCase().indexOf(ql) >= 0; });
+    var r = DB.filter(function (t) { return L.fold(t.term + ' ' + (t.de || '')).indexOf(f) >= 0; });
     var h = '<p class="sub">' + r.length + ' Treffer' + (r.length > 80 ? ' (erste 80)' : '') + '</p>';
     return h + r.slice(0, 80).map(function (t) { return '<button class="card rowbtn" data-act="open" data-v="' + esc(t.id) + '"><b>' + esc(ct(t) || t.de) + '</b><span>' + esc(t.de || '') + '</span><span class="sub">' + esc(t.dep) + ' · S. ' + (t.page || '–') + ' ' + badges(t) + '</span></button>'; }).join('');
   }
@@ -418,8 +412,7 @@
     var el = $('#sheet'); if (!sheet) { el.classList.remove('open'); el.innerHTML = ''; return; }
     var t = BYID[sheet]; if (!t) return; var c = card(t.id);
     el.innerHTML = '<div class="sh"><button class="icon x" data-act="closeSheet">✕</button><div class="badges">' + badges(t) + '</div><h2>' + esc(ct(t) || 'Hinweis') + '</h2>' +
-      (t.de ? '<p>' + esc(t.de) + '</p>' : '') +  (t.en ? '<p>🇬🇧 ' + esc(t.en) + '</p>' : '') + (t.ex ? '<p class="it">' + esc(t.ex) + '</p>' : '') +
-      (t.corr ? '<p class="corr">Korrekturhinweis: ' + esc(t.corr) + '</p>' : '') +
+      (t.de ? '<p>' + esc(t.de) + '</p>' : '') +  
       '<p class="sub">' + esc(t.dep) + (t.sub ? ' · ' + esc(t.sub) : '') + ' · PDF-Seite ' + (t.page || '–') + '<br>Leitner-Stufe: ' + (c ? c.box : 0) + ' · richtig ' + (c ? c.ok : 0) + ' · falsch ' + (c ? c.bad : 0) + '</p>' +
       '<div class="fbtns"><button data-act="say" data-v="' + esc(t.term) + '">🔊</button><button data-act="sstar" data-v="' + esc(t.id) + '">' + (c && c.star ? '⭐ Stern entfernen' : '☆ Stern setzen') + '</button></div></div>';
     el.classList.add('open');
@@ -453,8 +446,8 @@
       '<div class="card"><b>Tagesziel</b><div class="pr"><input id="goal" type="number" min="5" max="500" value="' + P.goal + '"><button class="chip" data-act="goal">Speichern</button></div></div>' +
       '<div class="card"><b>Datenbank</b><p class="sub">Aktuell: ' + (dbInfo.source === 'import' ? esc(dbInfo.name) + ' (' + dbInfo.count + ' Einträge, lokal importiert)' : esc(dbInfo.name || 'Fachbegriffe') + ' (' + dbInfo.count + ' Einträge, in der App enthalten)') + '</p><p class="sub">Optional: eigene Datenbank importieren (.json). Sie ersetzt die eingebaute Datenbank nur auf diesem Gerät.</p><label class="filebtn">Datenbank importieren (.json)<input type="file" accept=".json,application/json" id="impdb"></label>' + (dbInfo.source === 'import' ? '<button class="wide" data-act="dropdb">Eingebaute Datenbank wieder verwenden</button>' : '') + '</div>' +
       '<div class="card"><b>Lernfortschritt sichern</b><p class="sub">Alles liegt im Browser dieses Geräts. Exportiere regelmäßig eine Sicherung.</p><button class="wide" data-act="export">Sicherung herunterladen</button><label class="filebtn">Sicherung wiederherstellen<input type="file" accept=".json,application/json" id="restore"></label><button class="wide danger" data-act="reset">Fortschritt zurücksetzen</button></div>' +
-      '<div class="card"><b>Audio</b><button class="wide" data-act="say" data-v="Der Patient klagt über Schmerzen im Oberbauch.">🔊 Test (Deutsch)</button><p class="sub">' + ('speechSynthesis' in window ? (voice() ? 'Deutsche Stimme: ' + esc(voice().name) : 'Keine deutsche Stimme gefunden. Installiere eine in den Geräteeinstellungen.') : 'Keine Sprachausgabe verfügbar.') + '</p></div>' +
-      '<p class="sub center">FSP MedTrainer v1.0 · Englische Übersetzungen und Beispielsätze sind KI-erstellt und nicht von einer Fachperson geprüft.</p>';
+      '<div class="card"><b>Audio</b><button class="wide" data-act="say" data-v="Oberbauch">🔊 Test (Deutsch)</button><p class="sub">' + ('speechSynthesis' in window ? (voice() ? 'Deutsche Stimme: ' + esc(voice().name) : 'Keine deutsche Stimme gefunden. Installiere eine in den Geräteeinstellungen.') : 'Keine Sprachausgabe verfügbar.') + '</p></div>' +
+      '<p class="sub center">FSP MedTrainer v1.0 · Inhalt: Mainz - Fachbegriffe 11/2023 (PDF), unverändert.</p>';
   }
 
   /* ---------- events ---------- */

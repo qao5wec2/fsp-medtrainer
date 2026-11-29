@@ -8,9 +8,9 @@ Live: https://qao5wec2.github.io/fsp-medtrainer/
 Karteikarten (wischen, Stern, Audio), MCQ (10/20/50/100, Rückrichtung, Wiederholung falscher Antworten, Fehlerbericht), Tippen, Zuordnen mit Bestzeit, Hören (TTS, Tempo, Autoplay), Vergleich ähnlicher Begriffe, Filter (Fachgebiet, rot/Stern/VIP, unbekannt, falsch, fällig, PDF-Seiten), Leitner-System (1/2/4/8/16 Tage), Statistik, Sicherung/Wiederherstellung, Hell/Dunkel, offline nach dem ersten Laden.
 
 ## Daten
-`data/` enthält nur eigene Beispieldaten (30 Begriffe). Die vollständige Fachbegriffe-Datenbank aus dem PDF wird hier nicht veröffentlicht, weil die Weitergabe-Rechte unklar sind. Sie wird in der App unter Einstellungen > Datenbank importieren als JSON-Datei geladen und bleibt lokal auf dem Gerät.
+`data/db.json` enthält nur Inhalt aus dem PDF "Mainz - Fachbegriffe 11/2023" (deutsche Begriffe, Definitionen, Abteilung, Seite, rot/gelb/Stern-Markierungen). Keine Übersetzungen, keine Beispielsätze. Die frühere Version mit KI-Zusätzen liegt im Tag `v2-with-ai-content` (Branch `archive/v2-with-ai-content`).
 
-Format der Importdatei: `{"terms":[{"id","term","de","dep","page","vip","red","star","en","ex","corr"}]}`. Die Datenbank liegt in `data/db.json` und wird beim Start geladen.
+Format der Importdatei: `{"terms":[{"id","term","de","dep","page","vip","red","star"}]}`.
 
 ## Tests
 `node tests/logic.test.cjs`
