@@ -19,7 +19,7 @@ nav{position:fixed;z-index:8;bottom:0;left:0;right:0;display:flex;align-items:st
 
 .hero button.resume{background:none;color:#edf6df;border-color:#94b4a1;margin-left:.4rem}
 @media(max-width:540px){.statfilters{grid-template-columns:1fr}.hero button.resume{margin:.4rem .3rem 0 0}}
-</style>
+.lvl{display:inline-block;font-weight:750;font-size:.78rem;padding:.12rem .55rem;border-radius:30px;border:1px solid transparent;line-height:1.3;white-space:nowrap}.lvl-schwer{background:#fbdcd2;color:#7a2410;border-color:#e9a590}.lvl-mittel{background:#fbefb8;color:#5c4509;border-color:#e0c96a}.lvl-leicht{background:#d3efd9;color:#0d4a26;border-color:#8fcca0}.lvl-offen{background:#e4e9ee;color:#34454f;border-color:#b9c5cd}html.dark .lvl-schwer{background:#5a281b;color:#ffd0c0}html.dark .lvl-mittel{background:#51431a;color:#fbe9a0}html.dark .lvl-leicht{background:#1f4a30;color:#c4f0d0}html.dark .lvl-offen{background:#2f4049;color:#d3e0e8}.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:.35rem;margin:.8rem 0 .5rem}.tabs button{display:flex;flex-direction:column;align-items:center;gap:0;padding:.35rem .1rem;min-height:56px;font-size:.82rem;border-radius:11px;line-height:1.2}.tabs button b{font-size:1.02rem;font-variant-numeric:tabular-nums}.tabs button.on{background:var(--primary);color:var(--paper);border-color:var(--primary)}.sortrow{display:flex;align-items:center;gap:.6rem;margin:.3rem 0 .6rem}.sortrow select{flex:1}.sortrow span{font-weight:650;font-size:.9rem}</style>
 </head>
 <body>
 <a href="#inhalt" class="skip">Zum Inhalt</a>
@@ -110,7 +110,7 @@ function category(s,meta,t) {
   if(meta?.level && meta.level!=='auto')return meta.level;
   if(!s)return 'offen';
   if(s.ease<2 || s.grade<=1 || (s.lastLapse && s.lastLapse>t-7*DAY))return 'schwer';
-  return s.stage==='review' && s.interval>=21?'leicht':'mittel';
+  return s.stage==='review' && (s.interval>=21||s.grade===3)?'leicht':'mittel';
 }
 function getUsage(p,t) {
   const day=localDay(t), overall={n:0,r:0}, per=new Map();let secondsNew=0, secondsReview=0,numNew=0,numReview=0;
@@ -308,6 +308,7 @@ function confirmImport(){
 
 const dirLabels={v:'Fachbegriff → Deutsch',r:'Deutsch → Fachbegriff',mix:'Gemischt'};
 const levelLabels={offen:'Offen',schwer:'Schwer',mittel:'Mittel',leicht:'Leicht'};
+const lvlBadge=l=>'<span class="lvl lvl-'+l+'">'+levelLabels[l]+'</span>';
 const initialFilters=()=>({from:1,to:44,star:false,red:false,hard:false,onlyNew:false,flag:false});
 let filters=initialFilters(), session=null, lastUndo=null, sessionTimer=0, peek=null;
 let tempLocks={};
@@ -482,7 +483,7 @@ function finishStudy(){
 
 const main=document.getElementById('inhalt'), nav=document.getElementById('nav'), dialog=document.getElementById('dialog');
 let view='home', filtersOpen=false, statsSystem='', statsDir='v', settingsSystem=systems[0];
-let quickLevel=false,searchQuery='',searchSystem='',searchGroup='all',searchMax=45,searchOrder='pdf',lastSearchScroll=0,toastTimer=0;
+let quickLevel=false,searchQuery='',searchSystem='',searchGroup='all',searchMax=45,searchOrder='level',lastSearchScroll=0,toastTimer=0;
 const fmt=n=>fnum.format(n);
 const esc=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const aSel=(x,y)=>x===y?' selected':'';
@@ -536,7 +537,7 @@ const bar=(n,total)=>'<div class="bar" aria-hidden="true"><i style="width:'+Math
 const pageRef=c=>'Seite '+c.seite+(c.seiteBis?'–'+c.seiteBis:'');
 function navHTML(){
   const active=view==='peek'?'search':view==='about'?'settings':view;
-  return [['home','Home'],['today','Heute'],['search','Suche'],['stats','Statistik'],['settings','Einstellungen']].map(([k,t])=>btn(k,icon(k)+'<span>'+t+'</span>',active===k?'active':'',active===k?'aria-current="page"':'')).join('');
+  return [['home','Home'],['today','Heute'],['search','Karten'],['stats','Statistik'],['settings','Einstellungen']].map(([k,t])=>btn(k,icon(k)+'<span>'+t+'</span>',active===k?'active':'',active===k?'aria-current="page"':'')).join('');
 }
 function backupLine(){
   const t=progress.lastBackup,late=!t||Date.now()-t>7*DAY;
@@ -621,17 +622,22 @@ function resultHTML(){
        (['schwer','mittel','leicht','offen'].includes(searchGroup)&&category(state(progress,c.id,dir),m,t)===searchGroup));
   });
   if(searchOrder==='az')res.sort((a,b)=>a.term.localeCompare(b.term,'de'));
-  if(searchOrder==='level'){
-    const rank={schwer:0,mittel:1,leicht:2,offen:3};
+  if(searchOrder==='level'||searchOrder==='levelrev'){
+    const rank=searchOrder==='level'?{schwer:0,mittel:1,leicht:2,offen:3}:{leicht:0,mittel:1,schwer:2,offen:3};
     res.sort((a,b)=>rank[category(state(progress,a.id,dir),activeMeta(progress,a.id),t)]-rank[category(state(progress,b.id,dir),activeMeta(progress,b.id),t)]);
   }
-  return '<p class="hint" role="status">'+fmt(res.length)+' Treffer'+(activeFilters()?' · Home-Filter aktiv':'')+'</p><div class="results">'+res.slice(0,searchMax).map(c=>'<div class="resrow">'+btn('peek','<strong>'+hilite(c.term,q)+'</strong><span class="meaning">'+(c.meaning?hilite(c.meaning,q):'Bedeutungsfeld im PDF leer')+'</span><small class="meta">'+esc(c.system)+' · '+pageRef(c)+(c.markiert?' · *':'')+'</small>','result','data-id="'+c.id+'"')+(quickLevel?'<label class="quicklvl">Eigene Einstufung<select data-quick="'+c.id+'">'+opts([['auto','Automatisch'],['schwer','Schwer'],['mittel','Mittel'],['leicht','Leicht']],activeMeta(progress,c.id).level||'auto')+'</select></label>':'')+'</div>').join('')+'</div>'+
+  const cnt={offen:0,schwer:0,mittel:0,leicht:0};
+  for(const c of cards){if(!c.meaning||(searchSystem&&c.system!==searchSystem))continue;cnt[category(state(progress,c.id,dir),activeMeta(progress,c.id),t)]++;}
+  const tabDefs=[['all','Alle',cnt.offen+cnt.schwer+cnt.mittel+cnt.leicht],['schwer','Schwer',cnt.schwer],['mittel','Mittel',cnt.mittel],['leicht','Leicht',cnt.leicht],['offen','Offen',cnt.offen]];
+  const tabs='<div class="tabs" role="tablist">'+tabDefs.map(([k,l,n])=>'<button role="tab" aria-selected="'+(searchGroup===k)+'" class="'+(searchGroup===k?'on':'')+'" data-act="tab" data-g="'+k+'"><span>'+l+'</span><b>'+fmt(n)+'</b></button>').join('')+'</div>'+
+   '<div class="sortrow"><span>Sortierung</span><select id="searchOrder" aria-label="Sortierung">'+opts([['level','Schwer zuerst'],['levelrev','Leicht zuerst'],['pdf','PDF-Reihenfolge'],['az','A–Z']],searchOrder)+'</select></div>';
+  return tabs+'<p class="hint">Schwer = zuletzt Nochmal/Schwer. Mittel = zuletzt Gut. Leicht = zuletzt Leicht oder Intervall ab 21 Tagen. Offen = noch nicht gelernt.</p><p class="hint" role="status">'+fmt(res.length)+' Treffer'+(activeFilters()?' · Home-Filter aktiv':'')+'</p><div class="results">'+res.slice(0,searchMax).map(c=>'<div class="resrow">'+btn('peek','<strong>'+hilite(c.term,q)+'</strong><span class="meaning">'+(c.meaning?hilite(c.meaning,q):'Bedeutungsfeld im PDF leer')+'</span><small class="meta">'+lvlBadge(category(state(progress,c.id,dir),activeMeta(progress,c.id),t))+' '+esc(c.system)+' · '+pageRef(c)+(c.markiert?' · *':'')+'</small>','result','data-id="'+c.id+'"')+(quickLevel?'<label class="quicklvl">Eigene Einstufung<select data-quick="'+c.id+'">'+opts([['auto','Automatisch'],['schwer','Schwer'],['mittel','Mittel'],['leicht','Leicht']],activeMeta(progress,c.id).level||'auto')+'</select></label>':'')+'</div>').join('')+'</div>'+
     (res.length===0?'<p>Für diese Kombination gibt es keinen Eintrag.</p>':'')+(res.length>searchMax?'<p>'+btn('more','Weitere Treffer laden','full')+'</p>':'');
 }
 function searchHTML(){
-  return pageHeading('Suche','Fachbegriff oder deutsche Bedeutung nachschlagen.')+
+  return pageHeading('Karten','Nach Stufe filtern (Schwer, Mittel, Leicht, Offen) oder nachschlagen. Die Stufe steht auf jeder Karte.')+
    '<div class="searchwrap">'+icon('search')+'<input id="query" type="search" aria-label="Suchbegriff" placeholder="Begriff oder Bedeutung" value="'+esc(searchQuery)+'"></div><details class="panel"><summary>Suchfilter und Sortierung</summary>'+
-   '<label>System<select id="searchSystem">'+sysopts(searchSystem)+'</select></label><div class="fieldgrid"><label>Auswahl<select id="searchGroup">'+opts([['all','Alle Einträge'],['star','PDF-Sternchen (*)'],['red','PDF rot'],['flag','Eigene Markierung'],['schwer','Schwer'],['mittel','Mittel'],['leicht','Leicht'],['offen','Offen'],['leech','Problemkarten'],['suspended','Ausgesetzt'],['missing','Ohne Bedeutung']],searchGroup)+'</select></label><label>Reihenfolge<select id="searchOrder">'+opts([['pdf','PDF-Reihenfolge'],['az','Alphabetisch'],['level','Schwer zuerst']],searchOrder)+'</select></label></div>'+check('quickLevel','Direkt in der Trefferliste einstufen',quickLevel)+'</details><div id="results">'+resultHTML()+'</div>';
+   '<label>System<select id="searchSystem">'+sysopts(searchSystem)+'</select></label><div class="fieldgrid"><label>Auswahl<select id="searchGroup">'+opts([['all','Alle Einträge'],['star','PDF-Sternchen (*)'],['red','PDF rot'],['flag','Eigene Markierung'],['schwer','Schwer'],['mittel','Mittel'],['leicht','Leicht'],['offen','Offen'],['leech','Problemkarten'],['suspended','Ausgesetzt'],['missing','Ohne Bedeutung']],searchGroup)+'</select></label></div>'+check('quickLevel','Direkt in der Trefferliste einstufen',quickLevel)+'</details><div id="results">'+resultHTML()+'</div>';
 }
 function statsHTML(){
   const t=Date.now(), pool=statsSystem?bySystem.get(statsSystem):cards, ev=reviewHistory(progress,statsSystem,statsDir),cat={offen:0,schwer:0,mittel:0,leicht:0};
@@ -642,7 +648,7 @@ function statsHTML(){
   '<div class="twocol"><div class="panel"><h2>Schwierigkeit</h2>'+Object.entries(cat).map(([k,n])=>'<div class="levelrow"><span>'+levelLabels[k]+'</span>'+bar(n,total)+'<b>'+fmt(n)+'</b></div>').join('')+'<p class="hint">'+fmt(total)+' lernbare Einträge · '+fmt(pool.length-total)+' ohne Quellbedeutung.</p></div>'+
   '<div class="panel"><h2>Wiederholungen</h2><div class="metrics">'+metric(reviews.length?Math.round(correct/reviews.length*100)+' %':'–','Behalten')+metric(ev.length?avg.toLocaleString('de-DE',{maximumFractionDigits:1})+' s':'–','je Antwort')+metric(perDay.toLocaleString('de-DE',{maximumFractionDigits:1}),'pro Tag')+'</div>'+
   '<p class="hint">Behalten zählt fällige Wiederholungen mit Schwer, Gut oder Leicht. Der Tagesdurchschnitt umfasst die letzten 30 Lerntage einschließlich Tagen ohne Antworten.</p></div></div>'+
-  '<details class="panel"><summary>Wie wird die Schwierigkeit bestimmt?</summary><p>Offen: ohne Bewertung in dieser Richtung. Schwer: Faktor unter 2,0, letzte Antwort „Nochmal“ bzw. „Schwer“ oder Rückfall in den letzten sieben Tagen. Leicht: Wiederholungsintervall ab 21 Tagen. Alle übrigen bewerteten Karten sind Mittel.</p><p>Eine eigene Einstufung hat Vorrang und gilt für beide Richtungen. Reife und Fälligkeit berechnen sich weiterhin aus dem Lernplan.</p></details>';
+  '<details class="panel"><summary>Wie wird die Schwierigkeit bestimmt?</summary><p>Offen: ohne Bewertung in dieser Richtung. Schwer: Faktor unter 2,0, letzte Antwort „Nochmal“ bzw. „Schwer“ oder Rückfall in den letzten sieben Tagen. Leicht: letzte Antwort „Leicht“ oder Wiederholungsintervall ab 21 Tagen. Alle übrigen bewerteten Karten sind Mittel (Gut).</p><p>Eine eigene Einstufung hat Vorrang und gilt für beide Richtungen. Reife und Fälligkeit berechnen sich weiterhin aus dem Lernplan.</p></details>';
 }
 
 const arabicNote='تم اعادة تدقيق جميع المفردات الواردة في الملف باستخدام معجم\nPschyrembel\nالمعتمد من النقابة\nلاتنسونا من صالح دعائكم لي وللزملاء الذين قد جمعوا هذه المفردات بالمقام الأول';
@@ -671,7 +677,7 @@ function cardSurface(c,dir,visible,ctx,preview=false){
   const front=dir==='v'?c.term:c.meaning,back=dir==='v'?c.meaning:c.term,m=activeMeta(progress,c.id);
   const variants=dir==='r'&&c.meaning?(reverseIndex.get(norm(c.meaning))||[]):[];
   const alts=[...new Set(variants.map(x=>x.term))],s=state(progress,c.id,dir);
-  const meta='<div class="cardmeta"><span class="source">'+esc(c.system)+'</span><span>'+pageRef(c)+'</span>'+(c.markiert?'<span class="badge" title="Sternchen in der PDF">PDF *</span>':'')+(m.flag?'<span class="badge">Markiert</span>':'')+(s?.lapses>=progress.settings.leech?'<span class="badge">Problemkarte</span>':'')+'</div>'+(c.untersystem?'<div class="untersys">'+esc(c.untersystem)+'</div>':'');
+  const meta='<div class="cardmeta">'+lvlBadge(category(s,m,Date.now()))+'<span class="source">'+esc(c.system)+'</span><span>'+pageRef(c)+'</span>'+(c.markiert?'<span class="badge" title="Sternchen in der PDF">PDF *</span>':'')+(m.flag?'<span class="badge">Markiert</span>':'')+(s?.lapses>=progress.settings.leech?'<span class="badge">Problemkarte</span>':'')+'</div>'+(c.untersystem?'<div class="untersys">'+esc(c.untersystem)+'</div>':'');
   let feedback='';
   if(visible && ctx.typedResult!==null&&ctx.typedResult!==undefined)feedback='<p class="'+(ctx.typedResult?'muted':'warntext')+'">'+
     (ctx.typedResult?'Eingabe stimmt mit der Vorlage überein.':'Deine Eingabe: '+esc(ctx.typed)+'. Vergleiche sie mit der Vorlage und bewerte dich selbst.')+'</p>';
@@ -773,6 +779,7 @@ function navigateAction(action,b){
     case 'backSearch':go('search');window.scrollTo(0,lastSearchScroll);break;
     case 'flipPeek':peek.dir=other(peek.dir);peek.visible=false;render();break;
     case 'more':searchMax+=60;document.getElementById('results').innerHTML=resultHTML();break;
+    case 'tab':searchGroup=b.dataset.g;searchMax=45;document.getElementById('results').innerHTML=resultHTML();{const g=document.getElementById('searchGroup');if(g)g.value=searchGroup;}break;
     case 'reveal':reveal();break;
     case 'rate':gradeCard(Number(b.dataset.grade));window.scrollTo(0,0);break;
     case 'undo':undo();break;
